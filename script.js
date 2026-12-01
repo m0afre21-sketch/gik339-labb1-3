@@ -1,44 +1,56 @@
-console.log("JavaScript är kopplat!");
+/*
+UPPGIFT 2
 
-console.log("Före blocket");
+var fungerar annorlunda än let och const när det gäller block.
+let och const kan bara användas inne i det block där de skapas,
+medan var fortfarande går att komma åt utanför blocket.
+
+När jag testade att skriva ut variablerna före deklarationen fick
+jag fel, medan de fungerade inne i blocket. Efter blocket fungerade
+bara variabeln som skapades med var.
+*/
+
+// Före blocket
+// console.log(blockVar);
+// console.log(blockLet);
+// console.log(blockConst);
 
 {
-    var namn = "Moa";
-    let ålder = 20;
-    const skola = "Högskolan Dalarna";
+    var blockVar = "Jag är var";
+    let blockLet = "Jag är let";
+    const blockConst = "Jag är const";
 
-    console.log("I blocket:");
-    console.log(namn);
-    // console.log(ålder);
-    // console.log(skola);
-    /* Kommentera bort raderna ovan eftersom de ger fel */
+    // Inuti blocket
+    console.log(blockVar);
+    console.log(blockLet);
+    console.log(blockConst);
 }
 
-console.log("Efter blocket:");
-console.log(namn);
+// Efter blocket
+console.log(blockVar);
 
-/* var, let och const fungerar olika i olika block. 
-Var är globalt och kan användas utanför blocket, 
-medan let och const är block-scoped och kan inte användas utanför blocket. */ 
+// Dessa fungerar inte utanför blocket
+// console.log(blockLet);
+// console.log(blockConst);
 
-/* Om console,log() placeras utanför blocket kommer det att ge ett felmeddelande 
-eftersom variablerna ålder och skola inte är tillgängliga utanför blocket. */
 
-// const add = (num1, num2) => {
-//   return num1 + num2;
-// };
+/*
+UPPGIFT 3
 
-/* Om variablerna skapades med let istället för const hade man kunnat ändra värdet senare i koden. */
-/* Samma funktion som en funktionsdeklaration:
+Om add hade skapats med let hade det gått att ändra innehållet i
+variabeln senare i programmet. Med const ligger funktionen kvar
+oförändrad.
+
+Samma funktion med funktionsdeklaration:
 
 function add(num1, num2) {
     return num1 + num2;
 }
-    */
-// console.log(add(5, 3));
 
-/* Att en funktion returerar ett värde innebär att den skickar tillbaka ett värde som kan användas i koden. 
-I det här fallet skickar funktionen add tillbaka summan av de två argumenten som skickas in. */
+När en funktion returnerar ett värde skickas resultatet tillbaka
+till den plats där funktionen anropades så att det kan användas
+eller sparas i en variabel.
+*/
 
 const add = (num1, num2) => {
 
@@ -49,25 +61,44 @@ const add = (num1, num2) => {
 
     console.log(num1 ? "truthy" : "falsy");
 
-    /* En tenary operator används för att skriva en if-sats på en rad 
-    och är en kortare syntax för att skriva en if-sats.*/
-
     if (
         num1 !== null &&
         num2 !== null &&
         num1 !== undefined &&
         num2 !== undefined &&
-        /* Skllinaden mellan == och === är att == jämför värden och konverterar dem till samma typ om de inte är det, 
-        medan === jämför både värden och typer. */
         !isNaN(num1) &&
         !isNaN(num2)
     ) {
-        return num1 + num2;
+        return Number(num1) + Number(num2);
     } else {
         return "Felaktig input";
     }
+};
 
-    const num1 = 0;
+
+/*
+UPPGIFT 4
+
+En ternary operator är ett kortare sätt att skriva en enkel if-sats.
+Den passar bra när man bara vill välja mellan två värden.
+
+Syntax:
+villkor ? värdeOmSant : värdeOmFalskt
+
+Skillnaden mellan == och === är att == kan göra typomvandling
+automatiskt medan === kräver att både värde och datatyp är lika.
+
+För att kontrollera att parametrarna inte är null använde jag
+num1 !== null och num2 !== null. Jag gjorde samma kontroll för
+undefined innan summan returneras.
+*/
+
+
+/*
+UPPGIFT 5
+*/
+
+const num1 = 0;
 let arg1;
 let sum = false;
 
@@ -75,8 +106,7 @@ let sum = false;
 console.log(add(sum, 1));
 
 // Test 2
-sum = add("0", 3);
-console.log(sum);
+console.log(add("0", 3));
 
 // Test 3
 console.log(add(3, "num1"));
@@ -90,21 +120,85 @@ console.log(add(arg1, 7));
 // Test 6
 console.log(add());
 
-// Valfritt eget test
-console.log(add(10, 20));
+// Extra tester
+console.log(add(null, 5));
+console.log(add(5, null));
+console.log(add(NaN, 5));
+console.log(add(5, NaN));
 
-console.log(num1);
-console.log(sum);
-};
+console.log("num1:", num1);
+console.log("sum:", sum);
 
-console.log(add(5, 3));
-/* För att kontrollera att parametrarna inte är null används villkoren num1 !== null och num2 !== null. */
 
-/* Skillnaden mellan parameter, variabel och argument är att en parameter är en plats i en funktion 
-där ett värde kan skickas in. En variabel är en plats i minnet där ett värde kan lagras. 
-Och ett argument är det värde som skickas in till en parameter när en funktion anropas. */
+/*
+UPPGIFT 5 - REFLEKTION
 
-/* Det sista värdet som retureras är num1 + num2, 
-vilket är summan av de två argumenten som skickas in till funktionen. */
+En parameter är namnet som står i funktionens definition.
+Ett argument är värdet som skickas in när funktionen anropas.
+En variabel används för att lagra data.
 
-/* If satsen kontrollerar att värderna som skickas in till funktionen inte är null, undefined eller NaN. */
+Värdet på num1 är fortfarande 0 längst ned i programmet eftersom
+funktionen använder sina egna parametrar. Parametern num1 inuti
+funktionen är alltså inte samma sak som den globala variabeln num1.
+
+Exempel: add(-5, num1)
+
+Då får parametrarna värdena -5 och 0.
+Kontrollerna i funktionen körs först.
+Eftersom båda värdena är giltiga går programmet vidare till
+if-satsen och returnerar summan -5.
+
+Övriga testanrop returnerar antingen en summa eller meddelandet
+"Felaktig input" beroende på om argumenten klarar kontrollerna.
+
+Ett viktigt test är att prova null och NaN eftersom valideringen
+är gjord för att stoppa just sådana ogiltiga värden.
+*/
+
+
+/*
+UPPGIFT 6
+
+En sträng är enkel att visa direkt för användaren men kan vara
+svårare att arbeta vidare med i programmet.
+
+En array passar bra när flera värden ska sparas tillsammans i en
+bestämd ordning.
+
+Jag valde att returnera ett objekt eftersom resultatet blir mer
+tydligt när varje värde får ett eget namn.
+
+Koden hade kunnat delas upp ännu mer, till exempel genom att låta
+en funktion sköta valideringen och en annan göra beräkningarna.
+Det hade gjort koden enklare att underhålla.
+*/
+
+const firstInput = prompt("Mata in första talet:");
+const secondInput = prompt("Mata in andra talet:");
+
+if (
+    firstInput !== null &&
+    secondInput !== null &&
+    firstInput.trim() !== "" &&
+    secondInput.trim() !== "" &&
+    !isNaN(firstInput) &&
+    !isNaN(secondInput)
+) {
+    const calculate = (a, b) => {
+        return {
+            difference: a - b,
+            product: a * b,
+            equal: a === b
+        };
+    };
+
+    const result = calculate(
+        Number(firstInput),
+        Number(secondInput)
+    );
+
+    console.table(result);
+
+} else {
+    console.log("Ogiltig input");
+}

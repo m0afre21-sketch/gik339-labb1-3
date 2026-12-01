@@ -3,13 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>GIK339 - Labb 1</title>
+
+    <!--
+    REFLEKTION UPPGIFT 1
+
+    Betydelse av script-taggens placering:
+    Webbläsaren läser HTML-dokumentet uppifrån och ned. Om en script-tagg
+    placeras i head utan attribut pausas HTML-läsningen medan scriptet
+    laddas och körs. Om scriptet försöker använda HTML-element som ännu
+    inte har lästs in kan fel uppstå.
+
+    Hur attributet defer fungerar:
+    defer gör att scriptfilen laddas ned parallellt med HTML-dokumentet,
+    men körs först när HTML-dokumentet är färdigparsat. Detta gör att
+    DOM-elementen finns tillgängliga när scriptet körs.
+
+    Andra attribut:
+    async laddar ned scriptet parallellt och kör det direkt när det är
+    färdignerladdat. Ordningen mellan flera script kan då inte garanteras.
+
+    type="module" gör att filen behandlas som en JavaScript-modul och att
+    import/export kan användas.
+
+    Dessa attribut är användbara för att förbättra prestanda och struktur
+    i större projekt.
+    -->
+
+    <script src="script.js" defer></script>
 </head>
 <body>
-    
-    <script src="script.js" defer></script>
-    <!-- Placeringen avgör när scriptet körs-->
-     <!-- defer gör att scriptet körs efter sidan är laddad -->
-      
+
+    <h1>GIK339 - Labb 1</h1>
+    <p>Öppna DevTools (F12) och titta i konsolen.</p>
+
 </body>
 </html>
