@@ -1,10 +1,8 @@
 /*
 UPPGIFT 2
-
 var fungerar annorlunda än let och const när det gäller block.
 let och const kan bara användas inne i det block där de skapas,
 medan var fortfarande går att komma åt utanför blocket.
-
 När jag testade att skriva ut variablerna före deklarationen fick
 jag fel, medan de fungerade inne i blocket. Efter blocket fungerade
 bara variabeln som skapades med var.
@@ -33,16 +31,13 @@ console.log(blockVar);
 // console.log(blockLet);
 // console.log(blockConst);
 
-
 /*
 UPPGIFT 3
-
 Om add hade skapats med let hade det gått att ändra innehållet i
 variabeln senare i programmet. Med const ligger funktionen kvar
 oförändrad.
 
 Samma funktion med funktionsdeklaration:
-
 function add(num1, num2) {
     return num1 + num2;
 }
@@ -53,32 +48,26 @@ eller sparas i en variabel.
 */
 
 const add = (num1, num2) => {
-
     console.log(num1 == 0);
     console.log(num2 === "0");
     console.log(num2 === 0);
     console.log(num1 == NaN);
-
     console.log(num1 ? "truthy" : "falsy");
 
     if (
-        num1 !== null &&
-        num2 !== null &&
-        num1 !== undefined &&
-        num2 !== undefined &&
+        typeof num1 === "number" &&
+        typeof num2 === "number" &&
         !isNaN(num1) &&
         !isNaN(num2)
     ) {
-        return Number(num1) + Number(num2);
+        return num1 + num2;
     } else {
         return "Felaktig input";
     }
 };
 
-
 /*
 UPPGIFT 4
-
 En ternary operator är ett kortare sätt att skriva en enkel if-sats.
 Den passar bra när man bara vill välja mellan två värden.
 
@@ -92,7 +81,6 @@ För att kontrollera att parametrarna inte är null använde jag
 num1 !== null och num2 !== null. Jag gjorde samma kontroll för
 undefined innan summan returneras.
 */
-
 
 /*
 UPPGIFT 5
@@ -129,76 +117,82 @@ console.log(add(5, NaN));
 console.log("num1:", num1);
 console.log("sum:", sum);
 
-
 /*
 UPPGIFT 5 - REFLEKTION
 
-En parameter är namnet som står i funktionens definition.
+En parameter är variabeln som anges i funktionens definition.
 Ett argument är värdet som skickas in när funktionen anropas.
-En variabel används för att lagra data.
-
-Värdet på num1 är fortfarande 0 längst ned i programmet eftersom
-funktionen använder sina egna parametrar. Parametern num1 inuti
-funktionen är alltså inte samma sak som den globala variabeln num1.
+En variabel används för att lagra data som kan användas senare.
 
 Exempel: add(-5, num1)
 
-Då får parametrarna värdena -5 och 0.
-Kontrollerna i funktionen körs först.
-Eftersom båda värdena är giltiga går programmet vidare till
-if-satsen och returnerar summan -5.
+Argumenten är -5 och 0. Dessa tilldelas parametrarna num1 och num2
+i funktionen.
 
-Övriga testanrop returnerar antingen en summa eller meddelandet
-"Felaktig input" beroende på om argumenten klarar kontrollerna.
+Följande utskrifter sker:
 
-Ett viktigt test är att prova null och NaN eftersom valideringen
-är gjord för att stoppa just sådana ogiltiga värden.
+num1 == 0
+-5 == 0 ger false.
+
+num2 === "0"
+0 === "0" ger false eftersom värdet har olika datatyp.
+
+num2 === 0
+0 === 0 ger true eftersom både värde och datatyp är samma.
+
+num1 == NaN
+-5 == NaN ger false. Jämförelser mot NaN blir alltid false.
+
+num1 ? "truthy" : "falsy"
+Eftersom -5 är ett truthy-värde skrivs "truthy" ut.
+
+Därefter kontrollerar if-satsen att båda argumenten är av typen
+number och att de inte är NaN. Villkoret blir sant och funktionen
+returnerar summan -5 + 0, alltså -5.
+
+Resultat för övriga testanrop:
+
+Test 1: add(sum, 1)
+sum innehåller false och är inte ett tal.
+Returvärde: "Felaktig input".
+
+Test 2: add("0", 3)
+"0" är en sträng och inte ett tal.
+Returvärde: "Felaktig input".
+
+Test 3: add(3, "num1")
+Det andra argumentet är en sträng.
+Returvärde: "Felaktig input".
+
+Test 4: add(-5, num1)
+Båda argumenten är giltiga tal.
+Returvärde: -5.
+
+Test 5: add(arg1, 7)
+arg1 är undefined.
+Returvärde: "Felaktig input".
+
+Test 6: add()
+Inga argument skickas in, båda blir undefined.
+Returvärde: "Felaktig input".
+
+Extra test: add(null, 5)
+null är inte ett tal.
+Returvärde: "Felaktig input".
+
+Extra test: add(5, null)
+null är inte ett tal.
+Returvärde: "Felaktig input".
+
+Extra test: add(NaN, 5)
+NaN godkänns inte av kontrollen.
+Returvärde: "Felaktig input".
+
+Extra test: add(5, NaN)
+NaN godkänns inte av kontrollen.
+Returvärde: "Felaktig input".
+
+Den globala variabeln num1 påverkas inte av funktionen eftersom
+funktionens parametrar är lokala variabler. Därför är värdet på
+num1 fortfarande 0 efter att alla tester har körts.
 */
-
-
-/*
-UPPGIFT 6
-
-En sträng är enkel att visa direkt för användaren men kan vara
-svårare att arbeta vidare med i programmet.
-
-En array passar bra när flera värden ska sparas tillsammans i en
-bestämd ordning.
-
-Jag valde att returnera ett objekt eftersom resultatet blir mer
-tydligt när varje värde får ett eget namn.
-
-Koden hade kunnat delas upp ännu mer, till exempel genom att låta
-en funktion sköta valideringen och en annan göra beräkningarna.
-Det hade gjort koden enklare att underhålla.
-*/
-
-const firstInput = prompt("Mata in första talet:");
-const secondInput = prompt("Mata in andra talet:");
-
-if (
-    firstInput !== null &&
-    secondInput !== null &&
-    firstInput.trim() !== "" &&
-    secondInput.trim() !== "" &&
-    !isNaN(firstInput) &&
-    !isNaN(secondInput)
-) {
-    const calculate = (a, b) => {
-        return {
-            difference: a - b,
-            product: a * b,
-            equal: a === b
-        };
-    };
-
-    const result = calculate(
-        Number(firstInput),
-        Number(secondInput)
-    );
-
-    console.table(result);
-
-} else {
-    console.log("Ogiltig input");
-}
